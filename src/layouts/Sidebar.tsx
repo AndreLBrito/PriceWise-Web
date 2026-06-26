@@ -45,9 +45,9 @@ export function Sidebar() {
       </nav>
 
       <div className="absolute bottom-6 left-4 right-4 rounded-lg border border-slate-200 bg-slate-50 p-4">
-        <p className="text-sm font-semibold text-slate-900">Ambiente mockado</p>
+        <p className="text-sm font-semibold text-slate-900">PriceWise API</p>
         <p className="mt-1 text-xs leading-5 text-slate-600">
-          Interface pronta para conectar com a PriceWise API.
+          Sessão autenticada e indicadores carregados da API.
         </p>
       </div>
     </aside>
