@@ -130,11 +130,15 @@ src/
 
 ## Screenshots
 
-A pasta `docs/screenshots` está reservada para capturas da aplicação autenticada:
+### Login
+
+![Tela de login do PriceWise Web](docs/screenshots/login.png)
+
+A pasta `docs/screenshots` também está reservada para capturas autenticadas da aplicação:
 
 - `dashboard.png`
 - `products.png`
 - `admin-users.png`
 - `settings.png`
 
-As imagens devem ser geradas com a PriceWise API em execução e um usuário autenticado.
+As telas internas devem ser geradas com a PriceWise API em execução e um usuário autenticado.
