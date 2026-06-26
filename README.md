@@ -4,8 +4,7 @@ Front-end desacoplado da PriceWise API, criado com React, TypeScript e Vite.
 
 ## Stack
 
-- React
-- TypeScript
+- React + TypeScript
 - Vite
 - React Router
 - Axios
@@ -13,6 +12,7 @@ Front-end desacoplado da PriceWise API, criado com React, TypeScript e Vite.
 - React Hook Form
 - Zod
 - Tailwind CSS
+- Recharts
 - ESLint
 - Prettier
 
@@ -20,9 +20,9 @@ Front-end desacoplado da PriceWise API, criado com React, TypeScript e Vite.
 
 - Node.js 20 ou superior
 - npm
-- PriceWise API em execucao
+- PriceWise API em execução
 
-## Configuracao
+## Configuração
 
 Crie um arquivo `.env` a partir do exemplo:
 
@@ -39,9 +39,35 @@ VITE_API_BASE_URL=http://localhost:8080
 Links esperados da API em ambiente local:
 
 - API: `http://localhost:8080`
-- Documentacao interativa: `http://localhost:8080/scalar`
+- Documentação interativa: `http://localhost:8080/scalar`
 
-## Autenticacao
+## Instalação
+
+```bash
+npm install
+```
+
+## Execução
+
+```bash
+npm run dev
+```
+
+Por padrão, o Vite disponibiliza a aplicação em:
+
+```text
+http://localhost:5173
+```
+
+## Scripts
+
+```bash
+npm run build
+npm run lint
+npm run format:check
+```
+
+## Autenticação
 
 O login consome a PriceWise API real.
 
@@ -51,72 +77,64 @@ Endpoints usados:
 - `POST /api/v1/auth/refresh-token`
 - `POST /api/v1/auth/logout`
 - `GET /api/v1/auth/me`
+- `POST /api/v1/auth/change-password`
 
-Usuarios de demonstracao da API:
+Usuários de demonstração da API:
 
 - User: `demo@pricewise.com` / `Demo@123456`
 - Admin: `admin@pricewise.com` / `Admin@123456`
 
-A sessao guarda access token, refresh token e expiracao em `localStorage`. O Axios adiciona `Authorization: Bearer` automaticamente e tenta renovar o token uma vez quando a API retorna `401`. Se o refresh falhar, a sessao local e limpa.
+A sessão guarda access token, refresh token e expiração em `localStorage`. O Axios adiciona `Authorization: Bearer` automaticamente e tenta renovar o token uma vez quando a API retorna `401`. Se o refresh falhar, a sessão local é limpa.
 
-## Dashboard
+## Funcionalidades
 
-O dashboard consome endpoints reais da PriceWise API:
+- Dashboard com indicadores reais e gráficos com Recharts.
+- Produtos com listagem, filtros, criação, edição, detalhes e remoção lógica.
+- Lojas com listagem, filtros, criação, edição, detalhes e remoção lógica.
+- Histórico de preços com registro manual, filtros e indicadores por produto.
+- Alertas de preço com CRUD visual.
+- Notificações disparadas por alertas.
+- Canais de notificação por Webhook e E-mail.
+- Configurações de conta, alteração de senha e preparo para tema.
+- Administração com usuários, auditoria, outbox e execução manual do Price Check.
 
-- `GET /api/v1/dashboard/summary`
-- `GET /api/v1/dashboard/alerts/summary`
-
-Os indicadores sao carregados com TanStack Query e possuem tratamento de carregamento, erro e ausencia de dados.
-
-## Instalacao
-
-```bash
-npm install
-```
-
-## Execucao
-
-```bash
-npm run dev
-```
-
-Por padrao, o Vite disponibiliza a aplicacao em:
-
-```text
-http://localhost:5173
-```
-
-## Build
-
-```bash
-npm run build
-```
-
-## Qualidade
-
-```bash
-npm run lint
-npm run format:check
-```
-
-## Estrutura inicial
+## Arquitetura
 
 ```text
 src/
-|-- app/
-|-- assets/
-|-- components/
-|-- config/
-|-- features/
-|   |-- auth/
-|   `-- dashboard/
-|-- hooks/
-|-- layouts/
-|-- lib/
-|-- pages/
-|-- routes/
-|-- services/
-|-- styles/
-|-- types/
-`-- utils/
+|-- app/            # providers, query client e error boundary
+|-- assets/         # imagens e recursos estáticos
+|-- components/     # componentes reutilizáveis de UI
+|-- config/         # leitura e validação de ambiente
+|-- features/       # domínios com services, hooks, schemas e types
+|-- hooks/          # hooks compartilhados
+|-- layouts/        # layouts autenticado e público
+|-- lib/            # integrações auxiliares
+|-- pages/          # páginas e telas compostas
+|-- routes/         # rotas públicas, protegidas e administrativas
+|-- services/       # cliente HTTP e serviços compartilhados
+|-- styles/         # estilos globais
+|-- types/          # tipos compartilhados
+`-- utils/          # formatadores e utilitários
 ```
+
+### Padrões adotados
+
+- Código em inglês e textos visíveis ao usuário em português.
+- Chamadas HTTP centralizadas em `services` por domínio.
+- Dados remotos gerenciados por TanStack Query.
+- Formulários com React Hook Form e validação Zod.
+- Rotas protegidas por autenticação e rotas administrativas por role.
+- Lazy loading das páginas para code splitting.
+- Toasts globais, skeletons, empty states, modais e confirmações reutilizáveis.
+
+## Screenshots
+
+A pasta `docs/screenshots` está reservada para capturas da aplicação autenticada:
+
+- `dashboard.png`
+- `products.png`
+- `admin-users.png`
+- `settings.png`
+
+As imagens devem ser geradas com a PriceWise API em execução e um usuário autenticado.
