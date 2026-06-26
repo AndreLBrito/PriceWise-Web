@@ -1,14 +1,22 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
-import { Button, Card, Input } from '@/components/ui';
+import { Button, Card, ErrorMessage, Input } from '@/components/ui';
 
+import { useLogin } from '../hooks/useLogin';
 import { type LoginFormData, loginSchema } from '../schemas/loginSchema';
-import { authTokenStorage } from '../services/authTokenStorage';
+
+type LoginLocationState = {
+  from?: {
+    pathname?: string;
+  };
+};
 
 export function LoginPage() {
+  const location = useLocation();
   const navigate = useNavigate();
+  const loginMutation = useLogin();
   const {
     formState: { errors },
     handleSubmit,
@@ -21,9 +29,11 @@ export function LoginPage() {
     },
   });
 
-  const handleLogin = handleSubmit(() => {
-    authTokenStorage.setToken('mock-access-token');
-    navigate('/');
+  const handleLogin = handleSubmit(async (data) => {
+    await loginMutation.mutateAsync(data);
+
+    const state = location.state as LoginLocationState | null;
+    navigate(state?.from?.pathname ?? '/', { replace: true });
   });
 
   return (
@@ -62,7 +72,7 @@ export function LoginPage() {
           <p className="text-sm font-semibold text-brand-700">PriceWise</p>
           <h2 className="text-2xl font-semibold text-slate-950">Entrar na plataforma</h2>
           <p className="text-sm leading-6 text-slate-600">
-            Use qualquer e-mail válido e senha para acessar o ambiente mockado.
+            Acesse com suas credenciais da PriceWise API.
           </p>
         </div>
 
@@ -84,7 +94,11 @@ export function LoginPage() {
             {...register('password')}
           />
 
-          <Button className="w-full" type="submit">
+          {loginMutation.isError ? (
+            <ErrorMessage message="Não foi possível entrar. Verifique seu e-mail e senha." />
+          ) : null}
+
+          <Button className="w-full" isLoading={loginMutation.isPending} type="submit">
             Entrar
           </Button>
         </form>

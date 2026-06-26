@@ -1,10 +1,13 @@
-import { authTokenStorage } from '../services/authTokenStorage';
+import { useContext } from 'react';
+
+import { AuthContext } from '../context/AuthContextBase';
 
 export function useAuth() {
-  const token = authTokenStorage.getToken();
+  const context = useContext(AuthContext);
 
-  return {
-    isAuthenticated: Boolean(token),
-    token,
-  };
+  if (!context) {
+    throw new Error('useAuth must be used within AuthProvider.');
+  }
+
+  return context;
 }

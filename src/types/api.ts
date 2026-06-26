@@ -1,6 +1,6 @@
 export type ApiResponse<T> = {
-  data: T;
-  message?: string;
+  data: T | null;
+  error: ApiError | null;
   success: boolean;
 };
 
@@ -13,6 +13,7 @@ export type PaginatedResponse<T> = {
 };
 
 export type ApiError = {
+  code?: string;
   message: string;
   statusCode?: number;
   details?: unknown;

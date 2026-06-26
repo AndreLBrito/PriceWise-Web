@@ -1,13 +1,32 @@
-const tokenKey = 'pricewise.accessToken';
+import type { AuthSession } from '../types/auth';
+
+const sessionKey = 'pricewise.authSession';
 
 export const authTokenStorage = {
-  getToken() {
-    return window.localStorage.getItem(tokenKey);
+  getSession(): AuthSession | null {
+    const storedSession = window.localStorage.getItem(sessionKey);
+
+    if (!storedSession) {
+      return null;
+    }
+
+    try {
+      return JSON.parse(storedSession) as AuthSession;
+    } catch {
+      this.clearSession();
+      return null;
+    }
   },
-  setToken(token: string) {
-    window.localStorage.setItem(tokenKey, token);
+  setSession(session: AuthSession) {
+    window.localStorage.setItem(sessionKey, JSON.stringify(session));
   },
-  clearToken() {
-    window.localStorage.removeItem(tokenKey);
+  clearSession() {
+    window.localStorage.removeItem(sessionKey);
+  },
+  getAccessToken() {
+    return this.getSession()?.accessToken ?? null;
+  },
+  getRefreshToken() {
+    return this.getSession()?.refreshToken ?? null;
   },
 };

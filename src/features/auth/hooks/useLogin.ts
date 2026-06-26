@@ -1,14 +1,16 @@
 import { useMutation } from '@tanstack/react-query';
 
 import { authService } from '../services/authService';
-import { authTokenStorage } from '../services/authTokenStorage';
-import type { LoginCredentials } from '../types/auth';
+import type { LoginRequest } from '../types/auth';
+import { useAuth } from './useAuth';
 
 export function useLogin() {
+  const { login } = useAuth();
+
   return useMutation({
-    mutationFn: (credentials: LoginCredentials) => authService.login(credentials),
+    mutationFn: (credentials: LoginRequest) => authService.login(credentials),
     onSuccess: (response) => {
-      authTokenStorage.setToken(response.accessToken);
+      login(response);
     },
   });
 }
