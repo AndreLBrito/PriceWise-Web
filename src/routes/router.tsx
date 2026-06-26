@@ -1,20 +1,70 @@
+import { lazy, Suspense, type ReactNode } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 
-import { LoginPage } from '@/features/auth/pages/LoginPage';
+import { Loading } from '@/components/ui';
 import { AppLayout } from '@/layouts/AppLayout';
 import { AuthLayout } from '@/layouts/AuthLayout';
-import { AlertNotificationsPage } from '@/pages/AlertNotificationsPage';
-import { DashboardPage } from '@/pages/DashboardPage';
-import { NotificationChannelsPage } from '@/pages/NotificationChannelsPage';
-import { NotFoundPage } from '@/pages/NotFoundPage';
-import { PriceAlertsPage } from '@/pages/PriceAlertsPage';
-import { PriceHistoryPage } from '@/pages/PriceHistoryPage';
-import { ProductsPage } from '@/pages/ProductsPage';
-import { SettingsPage } from '@/pages/SettingsPage';
-import { StoresPage } from '@/pages/StoresPage';
 
+import { AdminRoute } from './AdminRoute';
 import { ProtectedRoute } from './ProtectedRoute';
 import { PublicRoute } from './PublicRoute';
+
+const LoginPage = lazy(() =>
+  import('@/features/auth/pages/LoginPage').then((module) => ({ default: module.LoginPage })),
+);
+const DashboardPage = lazy(() =>
+  import('@/pages/DashboardPage').then((module) => ({ default: module.DashboardPage })),
+);
+const ProductsPage = lazy(() =>
+  import('@/pages/ProductsPage').then((module) => ({ default: module.ProductsPage })),
+);
+const StoresPage = lazy(() =>
+  import('@/pages/StoresPage').then((module) => ({ default: module.StoresPage })),
+);
+const PriceAlertsPage = lazy(() =>
+  import('@/pages/PriceAlertsPage').then((module) => ({ default: module.PriceAlertsPage })),
+);
+const AlertNotificationsPage = lazy(() =>
+  import('@/pages/AlertNotificationsPage').then((module) => ({
+    default: module.AlertNotificationsPage,
+  })),
+);
+const NotificationChannelsPage = lazy(() =>
+  import('@/pages/NotificationChannelsPage').then((module) => ({
+    default: module.NotificationChannelsPage,
+  })),
+);
+const PriceHistoryPage = lazy(() =>
+  import('@/pages/PriceHistoryPage').then((module) => ({ default: module.PriceHistoryPage })),
+);
+const SettingsPage = lazy(() =>
+  import('@/pages/SettingsPage').then((module) => ({ default: module.SettingsPage })),
+);
+const ForbiddenPage = lazy(() =>
+  import('@/pages/ForbiddenPage').then((module) => ({ default: module.ForbiddenPage })),
+);
+const ServerErrorPage = lazy(() =>
+  import('@/pages/ServerErrorPage').then((module) => ({ default: module.ServerErrorPage })),
+);
+const NotFoundPage = lazy(() =>
+  import('@/pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })),
+);
+const AdminUsersPage = lazy(() =>
+  import('@/pages/admin/AdminUsersPage').then((module) => ({ default: module.AdminUsersPage })),
+);
+const AuditLogsPage = lazy(() =>
+  import('@/pages/admin/AuditLogsPage').then((module) => ({ default: module.AuditLogsPage })),
+);
+const OutboxPage = lazy(() =>
+  import('@/pages/admin/OutboxPage').then((module) => ({ default: module.OutboxPage })),
+);
+const PriceCheckPage = lazy(() =>
+  import('@/pages/admin/PriceCheckPage').then((module) => ({ default: module.PriceCheckPage })),
+);
+
+function withPageLoading(page: ReactNode) {
+  return <Suspense fallback={<Loading label="Carregando página..." />}>{page}</Suspense>;
+}
 
 export const router = createBrowserRouter([
   {
@@ -25,7 +75,7 @@ export const router = createBrowserRouter([
         children: [
           {
             path: '/login',
-            element: <LoginPage />,
+            element: withPageLoading(<LoginPage />),
           },
         ],
       },
@@ -39,35 +89,64 @@ export const router = createBrowserRouter([
         children: [
           {
             path: '/',
-            element: <DashboardPage />,
+            element: withPageLoading(<DashboardPage />),
           },
           {
             path: '/products',
-            element: <ProductsPage />,
+            element: withPageLoading(<ProductsPage />),
           },
           {
             path: '/stores',
-            element: <StoresPage />,
+            element: withPageLoading(<StoresPage />),
           },
           {
             path: '/price-alerts',
-            element: <PriceAlertsPage />,
+            element: withPageLoading(<PriceAlertsPage />),
           },
           {
             path: '/alert-notifications',
-            element: <AlertNotificationsPage />,
+            element: withPageLoading(<AlertNotificationsPage />),
           },
           {
             path: '/notification-channels',
-            element: <NotificationChannelsPage />,
+            element: withPageLoading(<NotificationChannelsPage />),
           },
           {
             path: '/price-history',
-            element: <PriceHistoryPage />,
+            element: withPageLoading(<PriceHistoryPage />),
           },
           {
             path: '/settings',
-            element: <SettingsPage />,
+            element: withPageLoading(<SettingsPage />),
+          },
+          {
+            path: '/403',
+            element: withPageLoading(<ForbiddenPage />),
+          },
+          {
+            path: '/500',
+            element: withPageLoading(<ServerErrorPage />),
+          },
+          {
+            element: <AdminRoute />,
+            children: [
+              {
+                path: '/admin/users',
+                element: withPageLoading(<AdminUsersPage />),
+              },
+              {
+                path: '/admin/audit-logs',
+                element: withPageLoading(<AuditLogsPage />),
+              },
+              {
+                path: '/admin/outbox',
+                element: withPageLoading(<OutboxPage />),
+              },
+              {
+                path: '/admin/price-check',
+                element: withPageLoading(<PriceCheckPage />),
+              },
+            ],
           },
         ],
       },
@@ -75,6 +154,6 @@ export const router = createBrowserRouter([
   },
   {
     path: '*',
-    element: <NotFoundPage />,
+    element: withPageLoading(<NotFoundPage />),
   },
 ]);

@@ -12,6 +12,7 @@ const mobileNavigationItems = [
   { label: 'Alertas', to: '/price-alerts' },
   { label: 'Notificações', to: '/alert-notifications' },
   { label: 'Canais', to: '/notification-channels' },
+  { label: 'Admin', to: '/admin/users' },
   { label: 'Configurações', to: '/settings' },
 ];
 
