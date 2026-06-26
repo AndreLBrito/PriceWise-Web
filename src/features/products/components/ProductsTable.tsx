@@ -1,12 +1,16 @@
+import { Button } from '@/components/ui';
 import { formatDate } from '@/utils/formatDate';
 
 import type { Product } from '../types/product';
 
 type ProductsTableProps = {
+  onDelete: (product: Product) => void;
+  onEdit: (product: Product) => void;
+  onView: (id: string) => void;
   products: Product[];
 };
 
-export function ProductsTable({ products }: ProductsTableProps) {
+export function ProductsTable({ onDelete, onEdit, onView, products }: ProductsTableProps) {
   return (
     <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm shadow-slate-200/50">
       <div className="overflow-x-auto">
@@ -28,6 +32,9 @@ export function ProductsTable({ products }: ProductsTableProps) {
               <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">
                 Criado em
               </th>
+              <th className="px-4 py-3 text-right text-xs font-semibold uppercase text-slate-500">
+                Ações
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 bg-white">
@@ -47,14 +54,13 @@ export function ProductsTable({ products }: ProductsTableProps) {
                       </div>
                     )}
                     <div>
-                      <a
-                        className="font-medium text-slate-950 hover:text-brand-700"
-                        href={product.productUrl}
-                        rel="noreferrer"
-                        target="_blank"
+                      <button
+                        className="text-left font-medium text-slate-950 hover:text-brand-700"
+                        onClick={() => onView(product.id)}
+                        type="button"
                       >
                         {product.name}
-                      </a>
+                      </button>
                       {product.description ? (
                         <p className="mt-1 max-w-md truncate text-sm text-slate-500">
                           {product.description}
@@ -72,6 +78,19 @@ export function ProductsTable({ products }: ProductsTableProps) {
                 </td>
                 <td className="px-4 py-4 text-sm text-slate-600">
                   {formatDate(product.createdAt)}
+                </td>
+                <td className="px-4 py-4">
+                  <div className="flex justify-end gap-2">
+                    <Button onClick={() => onView(product.id)} variant="ghost">
+                      Detalhes
+                    </Button>
+                    <Button onClick={() => onEdit(product)} variant="secondary">
+                      Editar
+                    </Button>
+                    <Button onClick={() => onDelete(product)} variant="ghost">
+                      Remover
+                    </Button>
+                  </div>
                 </td>
               </tr>
             ))}

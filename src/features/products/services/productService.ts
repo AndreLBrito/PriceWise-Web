@@ -1,7 +1,12 @@
 import { apiClient } from '@/services/http/apiClient';
 import type { ApiResponse, PaginatedResponse } from '@/types/api';
 
-import type { CreateProductRequest, Product, ProductListParams } from '../types/product';
+import type {
+  CreateProductRequest,
+  Product,
+  ProductListParams,
+  UpdateProductRequest,
+} from '../types/product';
 
 function unwrapApiResponse<T>(response: ApiResponse<T>) {
   if (!response.success || !response.data) {
@@ -19,8 +24,10 @@ export const productService = {
         params: {
           page: params.page,
           pageSize: params.pageSize,
-          sortBy: 'createdAt',
-          sortDirection: 'desc',
+          search: params.search || undefined,
+          isActive: params.isActive,
+          sortBy: params.sortBy ?? 'createdAt',
+          sortDirection: params.sortDirection ?? 'desc',
         },
       },
     );
@@ -31,5 +38,18 @@ export const productService = {
     const { data } = await apiClient.post<ApiResponse<Product>>('/api/v1/products', request);
 
     return unwrapApiResponse(data);
+  },
+  async getById(id: string) {
+    const { data } = await apiClient.get<ApiResponse<Product>>(`/api/v1/products/${id}`);
+
+    return unwrapApiResponse(data);
+  },
+  async update(id: string, request: UpdateProductRequest) {
+    const { data } = await apiClient.put<ApiResponse<Product>>(`/api/v1/products/${id}`, request);
+
+    return unwrapApiResponse(data);
+  },
+  async remove(id: string) {
+    await apiClient.delete(`/api/v1/products/${id}`);
   },
 };

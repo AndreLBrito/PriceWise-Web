@@ -20,7 +20,23 @@ export type CreateProductRequest = {
   imageUrl: string | null;
 };
 
+export type UpdateProductRequest = CreateProductRequest;
+
 export type ProductListParams = {
+  isActive?: boolean;
   page: number;
   pageSize: number;
+  search?: string;
+  sortBy?: ProductSortField;
+  sortDirection?: SortDirection;
 };
+
+export type ProductSortField =
+  | 'name'
+  | 'brand'
+  | 'category'
+  | 'createdAt'
+  | 'updatedAt'
+  | 'isActive';
+
+export type SortDirection = 'asc' | 'desc';
