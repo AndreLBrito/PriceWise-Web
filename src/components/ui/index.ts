@@ -5,3 +5,4 @@ export * from './ErrorMessage';
 export * from './Input';
 export * from './Loading';
 export * from './PageHeader';
+export * from './StatCard';
