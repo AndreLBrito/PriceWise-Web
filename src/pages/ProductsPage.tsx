@@ -1,10 +1,11 @@
-import { EmptyState, PageHeader } from '@/components/ui';
+import { Button, EmptyState, PageHeader } from '@/components/ui';
 
 export function ProductsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        description="Base preparada para listagem, filtros e cadastro de produtos."
+        actions={<Button variant="secondary">Novo produto</Button>}
+        description="Base preparada para listagem, filtros e cadastro de produtos monitorados."
         title="Produtos"
       />
       <EmptyState

@@ -2,14 +2,13 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
-import { Button, Card, ErrorMessage, Input } from '@/components/ui';
+import { Button, Card, Input } from '@/components/ui';
 
-import { useLogin } from '../hooks/useLogin';
 import { type LoginFormData, loginSchema } from '../schemas/loginSchema';
+import { authTokenStorage } from '../services/authTokenStorage';
 
 export function LoginPage() {
   const navigate = useNavigate();
-  const loginMutation = useLogin();
   const {
     formState: { errors },
     handleSubmit,
@@ -22,45 +21,74 @@ export function LoginPage() {
     },
   });
 
-  const handleLogin = handleSubmit(async (data) => {
-    await loginMutation.mutateAsync(data);
+  const handleLogin = handleSubmit(() => {
+    authTokenStorage.setToken('mock-access-token');
     navigate('/');
   });
 
   return (
-    <Card className="w-full max-w-md">
-      <div className="mb-6 space-y-2">
-        <p className="text-sm font-semibold text-brand-700">PriceWise</p>
-        <h1 className="text-2xl font-semibold text-slate-950">Entrar na plataforma</h1>
-        <p className="text-sm text-slate-600">
-          Acesse sua conta para acompanhar produtos, lojas e alertas.
-        </p>
-      </div>
+    <div className="grid w-full max-w-5xl overflow-hidden rounded-lg border border-slate-200 bg-white shadow-xl shadow-slate-200/70 lg:grid-cols-[1fr_420px]">
+      <section className="hidden bg-slate-950 p-10 text-white lg:flex lg:flex-col lg:justify-between">
+        <div>
+          <div className="flex size-12 items-center justify-center rounded-lg bg-brand-500 text-sm font-bold">
+            PW
+          </div>
+          <h1 className="mt-8 max-w-md text-3xl font-semibold leading-tight">
+            Monitore preços com clareza e rapidez.
+          </h1>
+          <p className="mt-4 max-w-md text-sm leading-6 text-slate-300">
+            Uma base visual limpa para acompanhar produtos, lojas e alertas do PriceWise.
+          </p>
+        </div>
 
-      <form className="space-y-4" onSubmit={handleLogin}>
-        <Input
-          autoComplete="email"
-          error={errors.email?.message}
-          label="E-mail"
-          type="email"
-          {...register('email')}
-        />
-        <Input
-          autoComplete="current-password"
-          error={errors.password?.message}
-          label="Senha"
-          type="password"
-          {...register('password')}
-        />
+        <div className="grid grid-cols-3 gap-3 text-sm">
+          <div className="rounded-lg bg-white/10 p-4">
+            <p className="text-2xl font-semibold">248</p>
+            <p className="mt-1 text-slate-300">produtos</p>
+          </div>
+          <div className="rounded-lg bg-white/10 p-4">
+            <p className="text-2xl font-semibold">76</p>
+            <p className="mt-1 text-slate-300">alertas</p>
+          </div>
+          <div className="rounded-lg bg-white/10 p-4">
+            <p className="text-2xl font-semibold">12%</p>
+            <p className="mt-1 text-slate-300">economia</p>
+          </div>
+        </div>
+      </section>
 
-        {loginMutation.isError ? (
-          <ErrorMessage message="Não foi possível entrar. Verifique seus dados e tente novamente." />
-        ) : null}
+      <Card className="rounded-none border-0 p-6 shadow-none sm:p-8">
+        <div className="mb-8 space-y-2">
+          <p className="text-sm font-semibold text-brand-700">PriceWise</p>
+          <h2 className="text-2xl font-semibold text-slate-950">Entrar na plataforma</h2>
+          <p className="text-sm leading-6 text-slate-600">
+            Use qualquer e-mail válido e senha para acessar o ambiente mockado.
+          </p>
+        </div>
 
-        <Button className="w-full" isLoading={loginMutation.isPending} type="submit">
-          Entrar
-        </Button>
-      </form>
-    </Card>
+        <form className="space-y-4" onSubmit={handleLogin}>
+          <Input
+            autoComplete="email"
+            error={errors.email?.message}
+            label="E-mail"
+            placeholder="voce@empresa.com"
+            type="email"
+            {...register('email')}
+          />
+          <Input
+            autoComplete="current-password"
+            error={errors.password?.message}
+            label="Senha"
+            placeholder="Sua senha"
+            type="password"
+            {...register('password')}
+          />
+
+          <Button className="w-full" type="submit">
+            Entrar
+          </Button>
+        </form>
+      </Card>
+    </div>
   );
 }
