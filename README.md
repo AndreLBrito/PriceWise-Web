@@ -29,11 +29,16 @@ Crie um arquivo `.env` a partir do exemplo:
 cp .env.example .env
 ```
 
-Configure a URL da API:
+Configure a URL base da PriceWise API:
 
 ```env
 VITE_API_BASE_URL=http://localhost:8080
 ```
+
+Link esperado para a API em ambiente local:
+
+- API: `http://localhost:8080`
+- Documentação da API: `http://localhost:8080/swagger`
 
 ## Instalação
 
@@ -45,6 +50,12 @@ npm install
 
 ```bash
 npm run dev
+```
+
+Por padrão, o Vite disponibiliza a aplicação em:
+
+```text
+http://localhost:5173
 ```
 
 ## Build
@@ -64,18 +75,22 @@ npm run format:check
 
 ```text
 src/
-├── app/
-├── assets/
-├── components/
-├── config/
-├── features/
-├── hooks/
-├── layouts/
-├── lib/
-├── pages/
-├── routes/
-├── services/
-├── styles/
-├── types/
-└── utils/
+|-- app/
+|-- assets/
+|-- components/
+|-- config/
+|-- features/
+|-- hooks/
+|-- layouts/
+|-- lib/
+|-- pages/
+|-- routes/
+|-- services/
+|-- styles/
+|-- types/
+`-- utils/
 ```
+
+## Observações
+
+A interface atual usa dados mockados para apresentação visual. Os services e o cliente HTTP já estão preparados para integração futura com a PriceWise API.
