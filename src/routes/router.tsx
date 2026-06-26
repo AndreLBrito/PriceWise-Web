@@ -3,7 +3,9 @@ import { createBrowserRouter } from 'react-router-dom';
 import { LoginPage } from '@/features/auth/pages/LoginPage';
 import { AppLayout } from '@/layouts/AppLayout';
 import { AuthLayout } from '@/layouts/AuthLayout';
+import { AlertNotificationsPage } from '@/pages/AlertNotificationsPage';
 import { DashboardPage } from '@/pages/DashboardPage';
+import { NotificationChannelsPage } from '@/pages/NotificationChannelsPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { PriceAlertsPage } from '@/pages/PriceAlertsPage';
 import { PriceHistoryPage } from '@/pages/PriceHistoryPage';
@@ -50,6 +52,14 @@ export const router = createBrowserRouter([
           {
             path: '/price-alerts',
             element: <PriceAlertsPage />,
+          },
+          {
+            path: '/alert-notifications',
+            element: <AlertNotificationsPage />,
+          },
+          {
+            path: '/notification-channels',
+            element: <NotificationChannelsPage />,
           },
           {
             path: '/price-history',

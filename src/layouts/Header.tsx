@@ -10,6 +10,8 @@ const mobileNavigationItems = [
   { label: 'Lojas', to: '/stores' },
   { label: 'Histórico', to: '/price-history' },
   { label: 'Alertas', to: '/price-alerts' },
+  { label: 'Notificações', to: '/alert-notifications' },
+  { label: 'Canais', to: '/notification-channels' },
   { label: 'Configurações', to: '/settings' },
 ];
 
