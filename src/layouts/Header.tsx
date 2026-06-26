@@ -8,6 +8,7 @@ const mobileNavigationItems = [
   { label: 'Dashboard', to: '/' },
   { label: 'Produtos', to: '/products' },
   { label: 'Lojas', to: '/stores' },
+  { label: 'Histórico', to: '/price-history' },
   { label: 'Alertas', to: '/price-alerts' },
   { label: 'Configurações', to: '/settings' },
 ];

@@ -6,6 +6,7 @@ import { AuthLayout } from '@/layouts/AuthLayout';
 import { DashboardPage } from '@/pages/DashboardPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { PriceAlertsPage } from '@/pages/PriceAlertsPage';
+import { PriceHistoryPage } from '@/pages/PriceHistoryPage';
 import { ProductsPage } from '@/pages/ProductsPage';
 import { SettingsPage } from '@/pages/SettingsPage';
 import { StoresPage } from '@/pages/StoresPage';
@@ -49,6 +50,10 @@ export const router = createBrowserRouter([
           {
             path: '/price-alerts',
             element: <PriceAlertsPage />,
+          },
+          {
+            path: '/price-history',
+            element: <PriceHistoryPage />,
           },
           {
             path: '/settings',

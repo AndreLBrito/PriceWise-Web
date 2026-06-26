@@ -6,6 +6,7 @@ const navigationItems = [
   { icon: 'D', label: 'Dashboard', to: '/' },
   { icon: 'P', label: 'Produtos', to: '/products' },
   { icon: 'L', label: 'Lojas', to: '/stores' },
+  { icon: 'H', label: 'Histórico', to: '/price-history' },
   { icon: 'A', label: 'Alertas', to: '/price-alerts' },
   { icon: 'C', label: 'Configurações', to: '/settings' },
 ];
