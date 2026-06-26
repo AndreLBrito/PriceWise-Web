@@ -31,6 +31,11 @@ export type LogoutRequest = {
   refreshToken: string;
 };
 
+export type ChangePasswordRequest = {
+  currentPassword: string;
+  newPassword: string;
+};
+
 export type AuthSession = {
   accessToken: string;
   refreshToken: string;

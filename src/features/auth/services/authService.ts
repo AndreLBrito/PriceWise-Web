@@ -6,6 +6,7 @@ import type {
   LoginRequest,
   LoginResponse,
   LogoutRequest,
+  ChangePasswordRequest,
   RefreshTokenRequest,
   RefreshTokenResponse,
 } from '../types/auth';
@@ -42,5 +43,11 @@ export const authService = {
     const { data } = await apiClient.get<ApiResponse<AuthenticatedUser>>('/api/v1/auth/me');
 
     return unwrapApiResponse(data);
+  },
+  async changePassword(request: ChangePasswordRequest) {
+    await apiClient.post<ApiResponse<Record<string, never>>>(
+      '/api/v1/auth/change-password',
+      request,
+    );
   },
 };
