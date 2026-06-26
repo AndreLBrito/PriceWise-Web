@@ -3,6 +3,7 @@ import { useState } from 'react';
 import {
   Button,
   Card,
+  ConfirmDialog,
   EmptyState,
   ErrorMessage,
   FeedbackMessage,
@@ -30,6 +31,7 @@ export function StoresPage() {
   const [formStore, setFormStore] = useState<Store | null>(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [selectedStoreId, setSelectedStoreId] = useState<string | null>(null);
+  const [storeToDelete, setStoreToDelete] = useState<Store | null>(null);
   const [feedback, setFeedback] = useState<{ message: string; tone: 'success' | 'error' } | null>(
     null,
   );
@@ -62,16 +64,15 @@ export function StoresPage() {
     setIsFormOpen(true);
   }
 
-  async function handleDelete(store: Store) {
-    const confirmed = window.confirm(`Remover a loja "${store.name}"?`);
-
-    if (!confirmed) {
+  async function confirmDeleteStore() {
+    if (!storeToDelete) {
       return;
     }
 
     try {
-      await deleteStoreMutation.mutateAsync(store.id);
+      await deleteStoreMutation.mutateAsync(storeToDelete.id);
       showFeedback('Loja removida com sucesso.');
+      setStoreToDelete(null);
     } catch {
       showFeedback('Não foi possível remover a loja.', 'error');
     }
@@ -173,7 +174,7 @@ export function StoresPage() {
       {!storesQuery.isLoading && !storesQuery.isError && hasStores ? (
         <>
           <StoresTable
-            onDelete={handleDelete}
+            onDelete={setStoreToDelete}
             onEdit={openEditForm}
             onView={setSelectedStoreId}
             stores={stores}
@@ -206,6 +207,20 @@ export function StoresPage() {
       >
         {selectedStoreId ? <StoreDetails storeId={selectedStoreId} /> : null}
       </Modal>
+
+      <ConfirmDialog
+        confirmLabel="Remover loja"
+        description={
+          storeToDelete
+            ? `Esta ação removerá a loja "${storeToDelete.name}" da listagem ativa.`
+            : ''
+        }
+        isOpen={Boolean(storeToDelete)}
+        isPending={deleteStoreMutation.isPending}
+        onClose={() => setStoreToDelete(null)}
+        onConfirm={() => void confirmDeleteStore()}
+        title="Remover loja"
+      />
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import {
   Button,
   Card,
+  ConfirmDialog,
   EmptyState,
   ErrorMessage,
   FeedbackMessage,
@@ -31,6 +32,7 @@ export function ProductsPage() {
   const [formProduct, setFormProduct] = useState<Product | null>(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
+  const [productToDelete, setProductToDelete] = useState<Product | null>(null);
   const [feedback, setFeedback] = useState<{ message: string; tone: 'success' | 'error' } | null>(
     null,
   );
@@ -67,16 +69,15 @@ export function ProductsPage() {
     setIsFormOpen(true);
   }
 
-  async function handleDelete(product: Product) {
-    const confirmed = window.confirm(`Remover o produto "${product.name}"?`);
-
-    if (!confirmed) {
+  async function confirmDeleteProduct() {
+    if (!productToDelete) {
       return;
     }
 
     try {
-      await deleteProductMutation.mutateAsync(product.id);
+      await deleteProductMutation.mutateAsync(productToDelete.id);
       showFeedback('Produto removido com sucesso.');
+      setProductToDelete(null);
     } catch {
       showFeedback('Não foi possível remover o produto.', 'error');
     }
@@ -206,7 +207,7 @@ export function ProductsPage() {
       {!productsQuery.isLoading && !productsQuery.isError && hasProducts ? (
         <>
           <ProductsTable
-            onDelete={handleDelete}
+            onDelete={setProductToDelete}
             onEdit={openEditForm}
             onView={setSelectedProductId}
             products={products}
@@ -239,6 +240,20 @@ export function ProductsPage() {
       >
         {selectedProductId ? <ProductDetails productId={selectedProductId} /> : null}
       </Modal>
+
+      <ConfirmDialog
+        confirmLabel="Remover produto"
+        description={
+          productToDelete
+            ? `Esta ação removerá o produto "${productToDelete.name}" da listagem ativa.`
+            : ''
+        }
+        isOpen={Boolean(productToDelete)}
+        isPending={deleteProductMutation.isPending}
+        onClose={() => setProductToDelete(null)}
+        onConfirm={() => void confirmDeleteProduct()}
+        title="Remover produto"
+      />
     </div>
   );
 }

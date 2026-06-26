@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import {
   Button,
   Card,
+  ConfirmDialog,
   EmptyState,
   ErrorMessage,
   FeedbackMessage,
@@ -34,6 +35,7 @@ export function PriceAlertsPage() {
   const [formAlert, setFormAlert] = useState<PriceAlert | null>(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [selectedAlertId, setSelectedAlertId] = useState<string | null>(null);
+  const [alertToDelete, setAlertToDelete] = useState<PriceAlert | null>(null);
   const [feedback, setFeedback] = useState<{ message: string; tone: 'success' | 'error' } | null>(
     null,
   );
@@ -79,16 +81,15 @@ export function PriceAlertsPage() {
     setIsFormOpen(true);
   }
 
-  async function handleDelete(alert: PriceAlert) {
-    const confirmed = window.confirm('Remover este alerta de preço?');
-
-    if (!confirmed) {
+  async function confirmDeleteAlert() {
+    if (!alertToDelete) {
       return;
     }
 
     try {
-      await deleteAlertMutation.mutateAsync(alert.id);
+      await deleteAlertMutation.mutateAsync(alertToDelete.id);
       showFeedback('Alerta removido com sucesso.');
+      setAlertToDelete(null);
     } catch {
       showFeedback('Não foi possível remover o alerta.', 'error');
     }
@@ -202,7 +203,7 @@ export function PriceAlertsPage() {
         <>
           <PriceAlertsTable
             alerts={filteredAlerts}
-            onDelete={handleDelete}
+            onDelete={setAlertToDelete}
             onEdit={openEditForm}
             onView={setSelectedAlertId}
             productNames={productNames}
@@ -237,6 +238,16 @@ export function PriceAlertsPage() {
           <PriceAlertDetails alertId={selectedAlertId} productNames={productNames} />
         ) : null}
       </Modal>
+
+      <ConfirmDialog
+        confirmLabel="Remover alerta"
+        description="Esta ação removerá o alerta da listagem ativa."
+        isOpen={Boolean(alertToDelete)}
+        isPending={deleteAlertMutation.isPending}
+        onClose={() => setAlertToDelete(null)}
+        onConfirm={() => void confirmDeleteAlert()}
+        title="Remover alerta"
+      />
     </div>
   );
 }

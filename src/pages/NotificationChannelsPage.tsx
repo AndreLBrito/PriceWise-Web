@@ -3,6 +3,7 @@ import { useState } from 'react';
 import {
   Button,
   Card,
+  ConfirmDialog,
   EmptyState,
   ErrorMessage,
   FeedbackMessage,
@@ -32,6 +33,7 @@ export function NotificationChannelsPage() {
   const [formChannel, setFormChannel] = useState<NotificationChannel | null>(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [selectedChannelId, setSelectedChannelId] = useState<string | null>(null);
+  const [channelToDelete, setChannelToDelete] = useState<NotificationChannel | null>(null);
   const [feedback, setFeedback] = useState<{ message: string; tone: 'success' | 'error' } | null>(
     null,
   );
@@ -62,16 +64,15 @@ export function NotificationChannelsPage() {
     setIsFormOpen(true);
   }
 
-  async function handleDelete(channel: NotificationChannel) {
-    const confirmed = window.confirm(`Remover o canal "${channel.name}"?`);
-
-    if (!confirmed) {
+  async function confirmDeleteChannel() {
+    if (!channelToDelete) {
       return;
     }
 
     try {
-      await deleteChannelMutation.mutateAsync(channel.id);
+      await deleteChannelMutation.mutateAsync(channelToDelete.id);
       showFeedback('Canal removido com sucesso.');
+      setChannelToDelete(null);
     } catch {
       showFeedback('Não foi possível remover o canal.', 'error');
     }
@@ -158,7 +159,7 @@ export function NotificationChannelsPage() {
         <>
           <NotificationChannelsTable
             channels={channels}
-            onDelete={handleDelete}
+            onDelete={setChannelToDelete}
             onEdit={openEditForm}
             onView={setSelectedChannelId}
           />
@@ -190,6 +191,20 @@ export function NotificationChannelsPage() {
       >
         {selectedChannelId ? <NotificationChannelDetails channelId={selectedChannelId} /> : null}
       </Modal>
+
+      <ConfirmDialog
+        confirmLabel="Remover canal"
+        description={
+          channelToDelete
+            ? `Esta ação removerá o canal "${channelToDelete.name}" da listagem ativa.`
+            : ''
+        }
+        isOpen={Boolean(channelToDelete)}
+        isPending={deleteChannelMutation.isPending}
+        onClose={() => setChannelToDelete(null)}
+        onConfirm={() => void confirmDeleteChannel()}
+        title="Remover canal"
+      />
     </div>
   );
 }

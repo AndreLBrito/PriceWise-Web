@@ -28,7 +28,7 @@ export function ConfirmDialog({
           <Button onClick={onClose} variant="secondary">
             Cancelar
           </Button>
-          <Button isLoading={isPending} onClick={onConfirm}>
+          <Button isLoading={isPending} onClick={onConfirm} variant="danger">
             {confirmLabel}
           </Button>
         </div>
