@@ -30,7 +30,11 @@ export function LoginPage() {
   });
 
   const handleLogin = handleSubmit(async (data) => {
-    await loginMutation.mutateAsync(data);
+    try {
+      await loginMutation.mutateAsync(data);
+    } catch {
+      return;
+    }
 
     const state = location.state as LoginLocationState | null;
     navigate(state?.from?.pathname ?? '/', { replace: true });
@@ -95,7 +99,12 @@ export function LoginPage() {
           />
 
           {loginMutation.isError ? (
-            <ErrorMessage message="Não foi possível entrar. Verifique seu e-mail e senha." />
+            <ErrorMessage
+              message={
+                loginMutation.error.message ||
+                'Não foi possível entrar. Verifique seu e-mail e senha.'
+              }
+            />
           ) : null}
 
           <Button className="w-full" isLoading={loginMutation.isPending} type="submit">

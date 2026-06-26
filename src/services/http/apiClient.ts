@@ -28,8 +28,8 @@ export const apiClient = axios.create({
   },
 });
 
-function isAuthRefreshRequest(url?: string) {
-  return Boolean(url?.includes('/auth/refresh-token'));
+function isAuthenticationRequest(url?: string) {
+  return Boolean(url?.includes('/auth/login') || url?.includes('/auth/refresh-token'));
 }
 
 async function refreshAccessToken() {
@@ -86,7 +86,7 @@ apiClient.interceptors.response.use(
       error.response?.status !== 401 ||
       !originalRequest ||
       originalRequest._retry ||
-      isAuthRefreshRequest(originalRequest.url)
+      isAuthenticationRequest(originalRequest.url)
     ) {
       return Promise.reject(error);
     }
