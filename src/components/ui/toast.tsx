@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
+import { CircleCheck, CircleX } from 'lucide-react';
 
 import { cn } from '@/utils/cn';
 
@@ -16,7 +17,7 @@ type ToastProviderProps = {
 
 const tones: Record<ToastTone, string> = {
   error: 'border-red-200 bg-red-50 text-red-700',
-  success: 'border-brand-100 bg-brand-50 text-brand-700',
+  success: 'border-emerald-200 bg-white text-slate-700',
 };
 
 export function ToastProvider({ children }: ToastProviderProps) {
@@ -39,11 +40,16 @@ export function ToastProvider({ children }: ToastProviderProps) {
         {toasts.map((toast) => (
           <div
             className={cn(
-              'rounded-lg border px-4 py-3 text-sm font-medium shadow-lg',
+              'flex items-center gap-3 rounded-xl border px-4 py-3 text-sm font-medium shadow-xl shadow-slate-950/10',
               tones[toast.tone],
             )}
             key={toast.id}
           >
+            {toast.tone === 'success' ? (
+              <CircleCheck className="size-5 text-emerald-600" />
+            ) : (
+              <CircleX className="size-5 text-red-600" />
+            )}
             {toast.message}
           </div>
         ))}

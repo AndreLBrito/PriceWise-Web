@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 
 import { Button } from './Button';
+import { X } from 'lucide-react';
 
 type ModalProps = {
   children: ReactNode;
@@ -36,19 +37,25 @@ export function Modal({ children, isOpen, onClose, title }: ModalProps) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 px-4 py-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 px-4 py-6 backdrop-blur-sm">
       <div
         aria-labelledby={titleId}
         aria-modal="true"
-        className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-lg border border-slate-200 bg-white shadow-xl"
+        className="max-h-[90vh] w-full max-w-3xl animate-fade-in overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl"
         role="dialog"
       >
         <div className="flex items-center justify-between gap-4 border-b border-slate-200 px-6 py-4">
-          <h2 className="text-base font-semibold text-slate-950" id={titleId}>
+          <h2 className="text-lg font-bold text-slate-950" id={titleId}>
             {title}
           </h2>
-          <Button onClick={onClose} ref={closeButtonRef} variant="ghost">
-            Fechar
+          <Button
+            aria-label="Fechar"
+            className="size-9 min-h-0 p-0"
+            onClick={onClose}
+            ref={closeButtonRef}
+            variant="ghost"
+          >
+            <X className="size-5" />
           </Button>
         </div>
         <div className="p-6">{children}</div>
