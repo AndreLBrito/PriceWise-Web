@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { BellRing, Boxes, CircleDollarSign, ShieldAlert } from 'lucide-react';
 import {
   Area,
   AreaChart,
@@ -106,26 +107,30 @@ export function DashboardPage() {
         <>
           <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard
+              icon={Boxes}
               label="Produtos monitorados"
-              tone="emerald"
+              tone="blue"
               trend={`${summary.activeProducts} ativos`}
               value={String(summary.totalProducts)}
             />
             <StatCard
+              icon={ShieldAlert}
               label="Alertas ativos"
-              tone="blue"
+              tone="emerald"
               trend={`${alertsSummary.totalAlerts} no total`}
               value={String(alertsSummary.activeAlerts)}
             />
             <StatCard
+              icon={CircleDollarSign}
               label="Menor preço encontrado"
-              tone="amber"
+              tone="violet"
               trend="histórico"
               value={formatOptionalCurrency(summary.lowestPriceRegistered)}
             />
             <StatCard
+              icon={BellRing}
               label="Notificações disparadas"
-              tone="slate"
+              tone="amber"
               trend="total"
               value={String(alertsSummary.totalNotifications)}
             />
@@ -222,11 +227,17 @@ export function DashboardPage() {
                 {priceEvolutionData.length > 0 ? (
                   <ResponsiveContainer height="100%" width="100%">
                     <AreaChart data={priceEvolutionData}>
-                      <CartesianGrid strokeDasharray="3 3" />
+                      <CartesianGrid stroke="#e2e8f0" strokeDasharray="4 4" vertical={false} />
                       <XAxis dataKey="date" />
                       <YAxis />
                       <Tooltip formatter={(value) => formatCurrency(Number(value))} />
-                      <Area dataKey="price" fill="#10b981" fillOpacity={0.2} stroke="#059669" />
+                      <Area
+                        dataKey="price"
+                        fill="#dbeafe"
+                        fillOpacity={0.7}
+                        stroke="#2563eb"
+                        strokeWidth={2.5}
+                      />
                     </AreaChart>
                   </ResponsiveContainer>
                 ) : (
@@ -249,11 +260,11 @@ export function DashboardPage() {
                 {monitoredProductsData.length > 0 ? (
                   <ResponsiveContainer height="100%" width="100%">
                     <BarChart data={monitoredProductsData}>
-                      <CartesianGrid strokeDasharray="3 3" />
+                      <CartesianGrid stroke="#e2e8f0" strokeDasharray="4 4" vertical={false} />
                       <XAxis dataKey="name" hide />
                       <YAxis allowDecimals={false} />
                       <Tooltip />
-                      <Bar dataKey="value" fill="#0f172a" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="value" fill="#2563eb" radius={[6, 6, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 ) : (
